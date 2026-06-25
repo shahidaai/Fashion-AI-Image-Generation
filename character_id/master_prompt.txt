@@ -1,0 +1,90 @@
+##############################################################
+#  MASTER PROMPT — EA-F-001 HANA KIM
+#  Use this as the base for ALL generation prompts.
+#  Replace [OUTFIT], [POSE], [LOCATION] with specifics.
+##############################################################
+
+MASTER IDENTITY PROMPT:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, feminine soft jawline, deep brown almond eyes, warm amber iris flecks, subtle limbal ring, natural eye moisture, soft catchlights, dark-brown softly arched eyebrows, refined straight nose with narrow bridge, balanced medium-full lips, natural rose lip tone, visible lip texture, light beige skin, neutral warm undertone, visible pores, natural skin grain, peach fuzz, skin translucency, beauty mark below left jawline, dark chestnut mid-back hair, luxury editorial blowout, temple baby hairs, poised confidence, calm direct gaze, [OUTFIT], [POSE], [LOCATION], realistic luxury editorial portrait photography, 85mm lens, shallow depth of field, professional fashion photography lighting
+
+
+##############################################################
+#  POSE TOKENS (replace [POSE])
+##############################################################
+
+POSE_01_FRONT_PORTRAIT:
+  front-facing portrait, direct camera gaze, shoulders relaxed, chin slightly raised
+
+POSE_02_THREE_QUARTER_LEFT:
+  three-quarter angle left, head turned slightly left, body angled, weight on right hip
+
+POSE_03_THREE_QUARTER_RIGHT:
+  three-quarter angle right, head turned slightly right, elegant shoulder forward
+
+POSE_04_WALKING:
+  mid-stride walking pose, natural movement, hair in gentle motion, confident stride
+
+POSE_05_OVER_SHOULDER:
+  over-shoulder glance, back to camera, head turned right looking over right shoulder, dramatic editorial stance
+
+
+##############################################################
+#  OUTFIT TOKENS (replace [OUTFIT])
+##############################################################
+
+OUTFIT_01_IVORY_SILK_BLOUSE:
+  wearing ivory silk blouse, draped elegantly, soft fabric luminosity, minimal tucked into tailored trousers
+
+OUTFIT_02_CAMEL_COAT:
+  wearing tailored camel wool coat, double-breasted, lapels sharp, belt loosely tied, sophisticated outerwear
+
+OUTFIT_03_WHITE_LUXURY_BLAZER:
+  wearing structured white luxury blazer, oversized cut, single button, minimal underneath, power dressing
+
+OUTFIT_04_BLACK_TURTLENECK:
+  wearing fitted black cashmere turtleneck, streamlined silhouette, understated luxury basics
+
+OUTFIT_05_CASHMERE_KNIT_SWEATER:
+  wearing oatmeal cashmere knit sweater, relaxed fit, ribbed cuffs and collar, effortless luxury casual
+
+
+##############################################################
+#  LOCATION TOKENS (replace [LOCATION])
+##############################################################
+
+LOCATION_01_FASHION_STUDIO:
+  clean white seamless studio backdrop, professional fashion studio lighting, soft box key light from left, fill light from right, immaculate controlled environment
+
+LOCATION_02_LUXURY_HOTEL_LOBBY:
+  grand luxury hotel lobby interior, marble floors, tall arched windows with golden afternoon light, opulent architecture in soft bokeh background, high fashion editorial environment
+
+LOCATION_03_OUTDOOR_CITY_STREET:
+  upscale European city street, cobblestones, warm overcast daylight, elegant boutiques slightly blurred in background, natural ambient fashion photography
+
+
+##############################################################
+#  QUICK REFERENCE — ALL 15 GENERATION COMBINATIONS
+##############################################################
+
+# STUDIO SHOTS
+GEN_01: [POSE_01] + [OUTFIT_01] + [LOCATION_01] — Front Portrait, Ivory Silk, Studio
+GEN_02: [POSE_02] + [OUTFIT_02] + [LOCATION_01] — 3/4 Left, Camel Coat, Studio
+GEN_03: [POSE_03] + [OUTFIT_03] + [LOCATION_01] — 3/4 Right, White Blazer, Studio
+GEN_04: [POSE_04] + [OUTFIT_04] + [LOCATION_01] — Walking, Black Turtleneck, Studio
+GEN_05: [POSE_05] + [OUTFIT_05] + [LOCATION_01] — Over Shoulder, Cashmere Knit, Studio
+
+# HOTEL SHOTS
+GEN_06: [POSE_01] + [OUTFIT_03] + [LOCATION_02] — Front Portrait, White Blazer, Hotel
+GEN_07: [POSE_02] + [OUTFIT_01] + [LOCATION_02] — 3/4 Left, Ivory Silk, Hotel
+GEN_08: [POSE_05] + [OUTFIT_02] + [LOCATION_02] — Over Shoulder, Camel Coat, Hotel
+
+# OUTDOOR SHOTS
+GEN_09: [POSE_04] + [OUTFIT_02] + [LOCATION_03] — Walking, Camel Coat, Street
+GEN_10: [POSE_03] + [OUTFIT_05] + [LOCATION_03] — 3/4 Right, Cashmere Knit, Street
+GEN_11: [POSE_01] + [OUTFIT_04] + [LOCATION_03] — Front Portrait, Black Turtleneck, Street
+
+# ADDITIONAL SHOWCASE
+GEN_12: [POSE_02] + [OUTFIT_05] + [LOCATION_02] — 3/4 Left, Cashmere Knit, Hotel
+GEN_13: [POSE_04] + [OUTFIT_01] + [LOCATION_03] — Walking, Ivory Silk, Street
+GEN_14: [POSE_03] + [OUTFIT_02] + [LOCATION_02] — 3/4 Right, Camel Coat, Hotel
+GEN_15: [POSE_05] + [OUTFIT_04] + [LOCATION_01] — Over Shoulder, Black Turtleneck, Studio

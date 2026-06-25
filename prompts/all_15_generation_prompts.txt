@@ -1,0 +1,160 @@
+##############################################################
+#  GENERATION PROMPTS — EA-F-001 HANA KIM
+#  15 Prompts: 5 Poses × 5 Outfits × 3 Locations (sampled)
+##############################################################
+
+TRIGGER TOKEN: ea_f_001_hana_kim
+BASE NEGATIVE: deformed face, asymmetric face, face mutation, bad anatomy, extra limbs, malformed hands, extra fingers, disfigured, blurry, grainy, watermark, text, worst quality, low quality, jpeg artifacts, cartoon, anime, plastic skin, airbrushed, waxy skin, different person, wrong ethnicity, heavy makeup, pixelated
+
+
+==============================================================
+  POSE 1 — FRONT PORTRAIT
+==============================================================
+
+GEN_01 | Front Portrait + Ivory Silk Blouse + Studio
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, feminine soft jawline, deep brown almond eyes, warm amber iris flecks, subtle limbal ring, natural eye moisture, soft catchlights, dark-brown softly arched eyebrows, refined straight nose with narrow bridge, balanced medium-full lips, natural rose lip tone, visible lip texture, light beige skin, neutral warm undertone, visible pores, natural skin grain, peach fuzz, skin translucency, beauty mark below left jawline, dark chestnut mid-back hair, luxury editorial blowout, temple baby hairs, wearing ivory silk blouse draped elegantly soft fabric luminosity, front-facing portrait, direct camera gaze chin slightly raised shoulders relaxed, clean white seamless studio backdrop, professional fashion studio lighting soft box key light from left fill from right, poised confidence, 85mm lens, shallow depth of field, realistic luxury editorial portrait photography, Dior editorial energy
+NEGATIVE: [BASE NEGATIVE]
+LORA: hana_kim_flux_lora_v1.safetensors @ 0.85
+IPADAPTER: weight 0.65, face_weight 0.9
+CONTROLNET: openpose @ 0.55
+STEPS: 28 | CFG: 3.5 | SAMPLER: euler | SCHEDULER: sgm_uniform
+SEED: 1001
+
+--------------------------------------------------------------
+
+GEN_06 | Front Portrait + White Luxury Blazer + Hotel Lobby
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, feminine soft jawline, deep brown almond eyes, warm amber iris flecks, dark-brown softly arched eyebrows, refined straight nose, balanced medium-full lips, natural rose lip tone, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut mid-back hair, luxury editorial blowout, wearing structured white luxury blazer oversized cut single button minimal underneath power dressing, front-facing portrait, direct confident gaze, grand luxury hotel lobby interior marble floors tall arched windows golden afternoon light opulent architecture soft bokeh background, poised elegance, 85mm lens, shallow depth of field, realistic luxury editorial portrait photography, Cartier campaign atmosphere
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.65 / 0.9 | CONTROLNET: 0.5
+STEPS: 28 | CFG: 3.5 | SEED: 1006
+
+--------------------------------------------------------------
+
+GEN_11 | Front Portrait + Black Turtleneck + Outdoor Street
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, deep brown almond eyes, warm amber iris flecks, dark-brown softly arched eyebrows, refined straight nose, balanced medium-full lips, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut mid-back hair, luxury editorial blowout, wearing fitted black cashmere turtleneck streamlined silhouette understated luxury, front-facing portrait, direct camera gaze, upscale European city street cobblestones warm overcast daylight elegant boutiques slightly blurred in background, poised confidence, 85mm lens, shallow depth of field, realistic luxury editorial portrait photography, Vogue editorial energy
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.65 / 0.9 | CONTROLNET: 0.5
+STEPS: 28 | CFG: 3.5 | SEED: 1011
+
+
+==============================================================
+  POSE 2 — 3/4 LEFT
+==============================================================
+
+GEN_02 | 3/4 Left + Camel Coat + Studio
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, feminine soft jawline, deep brown almond eyes, warm amber iris flecks, dark-brown softly arched eyebrows sparse outer left tail, refined straight nose with narrow bridge, balanced medium-full lips, natural rose lip tone, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut mid-back hair, luxury editorial blowout, temple baby hairs flyaway strands, wearing tailored camel wool coat double-breasted lapels sharp belt loosely tied sophisticated outerwear, three-quarter angle left head turned slightly left body angled weight on right hip, clean white seamless studio backdrop professional fashion studio lighting, poised confidence, 85mm lens, shallow depth of field, realistic luxury editorial portrait photography
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.65 / 0.9 | CONTROLNET: 0.55
+STEPS: 28 | CFG: 3.5 | SEED: 1002
+
+--------------------------------------------------------------
+
+GEN_07 | 3/4 Left + Ivory Silk Blouse + Hotel Lobby
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, deep brown almond eyes, warm amber iris flecks, dark-brown eyebrows, right eyebrow slightly higher, refined straight nose, medium-full lips, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut mid-back hair, luxury blowout, wearing ivory silk blouse draped elegantly soft luminous fabric, three-quarter angle left elegant body angle, grand luxury hotel lobby marble floors tall windows golden afternoon light opulent bokeh background, poised confidence, 85mm lens, realistic luxury editorial portrait photography
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.65 / 0.9 | CONTROLNET: 0.5
+STEPS: 28 | CFG: 3.5 | SEED: 1007
+
+--------------------------------------------------------------
+
+GEN_12 | 3/4 Left + Cashmere Knit + Hotel Lobby
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant cheekbones, deep brown almond eyes, warm amber flecks, dark-brown softly arched eyebrows, refined straight nose, medium-full lips, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut mid-back hair, luxury editorial blowout, wearing oatmeal cashmere knit sweater relaxed fit ribbed cuffs effortless luxury casual, three-quarter angle left elegant shoulder positioning, grand luxury hotel lobby opulent soft bokeh background golden light, poised elegance, 85mm lens, realistic luxury editorial portrait photography
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.65 / 0.9 | CONTROLNET: 0.5
+STEPS: 28 | CFG: 3.5 | SEED: 1012
+
+
+==============================================================
+  POSE 3 — 3/4 RIGHT
+==============================================================
+
+GEN_03 | 3/4 Right + White Luxury Blazer + Studio
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, feminine soft jawline, deep brown almond eyes, warm amber iris flecks, subtle limbal ring, dark-brown softly arched eyebrows, refined straight nose, balanced medium-full lips, light beige skin, visible pores, natural skin grain, peach fuzz, beauty mark below left jawline, dark chestnut mid-back hair, luxury editorial blowout, wearing structured white luxury blazer oversized cut single button power dressing, three-quarter angle right head turned slightly right elegant shoulder forward, clean white seamless studio backdrop professional fashion studio lighting, poised confidence, 85mm lens, shallow depth of field, realistic luxury editorial portrait photography
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.65 / 0.9 | CONTROLNET: 0.55
+STEPS: 28 | CFG: 3.5 | SEED: 1003
+
+--------------------------------------------------------------
+
+GEN_10 | 3/4 Right + Cashmere Knit + Outdoor Street
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, deep brown almond eyes, warm amber iris flecks, dark-brown softly arched eyebrows, refined straight nose, balanced medium-full lips, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut mid-back hair, luxury editorial blowout, wearing oatmeal cashmere knit sweater relaxed fit effortless luxury casual, three-quarter angle right elegant shoulder forward, upscale European city street cobblestones warm overcast daylight elegant boutiques slightly blurred, poised natural presence, 85mm lens, realistic luxury editorial portrait photography
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.65 / 0.9 | CONTROLNET: 0.5
+STEPS: 28 | CFG: 3.5 | SEED: 1010
+
+--------------------------------------------------------------
+
+GEN_14 | 3/4 Right + Camel Coat + Hotel Lobby
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, deep brown almond eyes, warm amber iris flecks, dark-brown eyebrows, refined straight nose, balanced medium-full lips, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut hair, luxury blowout, wearing tailored camel wool coat double-breasted sophisticated outerwear, three-quarter angle right elegant shoulder forward, grand luxury hotel lobby marble floors golden afternoon light opulent bokeh, poised elegance, 85mm lens, realistic luxury editorial portrait photography
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.65 / 0.9 | CONTROLNET: 0.5
+STEPS: 28 | CFG: 3.5 | SEED: 1014
+
+
+==============================================================
+  POSE 4 — WALKING
+==============================================================
+
+GEN_04 | Walking + Black Turtleneck + Studio
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, feminine soft jawline, deep brown almond eyes, warm amber iris flecks, dark-brown softly arched eyebrows, refined straight nose, balanced medium-full lips, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut mid-back hair luxury editorial blowout hair in gentle natural motion, wearing fitted black cashmere turtleneck streamlined silhouette understated luxury, mid-stride walking pose natural movement confident stride dynamic body language arms in natural swing, clean white seamless studio backdrop fashion runway studio lighting, poised dynamic confidence, 85mm lens, realistic luxury editorial fashion photography
+NEGATIVE: [BASE NEGATIVE] + frozen pose, stiff, static
+LORA: 0.85 | IPADAPTER: 0.6 / 0.85 | CONTROLNET: 0.6
+STEPS: 30 | CFG: 3.5 | SEED: 1004
+
+--------------------------------------------------------------
+
+GEN_09 | Walking + Camel Coat + Outdoor Street
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, deep brown almond eyes, warm amber iris flecks, dark-brown softly arched eyebrows, refined straight nose, balanced medium-full lips, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut mid-back hair in gentle motion, wearing tailored camel wool coat double-breasted lapels sharp belt loosely tied, mid-stride walking pose natural movement hair gently moving confident urban stride, upscale European city street cobblestones warm overcast daylight elegant boutiques slightly blurred background street fashion editorial, 85mm lens, realistic luxury editorial street fashion photography
+NEGATIVE: [BASE NEGATIVE] + frozen pose, static
+LORA: 0.85 | IPADAPTER: 0.6 / 0.85 | CONTROLNET: 0.6
+STEPS: 30 | CFG: 3.5 | SEED: 1009
+
+--------------------------------------------------------------
+
+GEN_13 | Walking + Ivory Silk Blouse + Outdoor Street
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, deep brown almond eyes, warm amber iris flecks, dark-brown softly arched eyebrows, refined straight nose, balanced medium-full lips, light beige skin, visible pores, beauty mark below left jawline, dark chestnut hair in gentle movement, wearing ivory silk blouse draped elegantly soft fabric flow in movement, mid-stride walking pose natural confident stride dynamic energy, upscale European city street warm overcast daylight, 85mm lens, realistic luxury editorial street fashion photography
+NEGATIVE: [BASE NEGATIVE] + frozen, static
+LORA: 0.85 | IPADAPTER: 0.6 / 0.85 | CONTROLNET: 0.6
+STEPS: 30 | CFG: 3.5 | SEED: 1013
+
+
+==============================================================
+  POSE 5 — OVER THE SHOULDER
+==============================================================
+
+GEN_05 | Over Shoulder + Cashmere Knit + Studio
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, feminine soft jawline, deep brown almond eyes, warm amber iris flecks, dark-brown softly arched eyebrows, refined straight nose, balanced medium-full lips, light beige skin, visible pores, natural skin grain, beauty mark below left jawline visible from shoulder angle, dark chestnut mid-back hair luxury editorial blowout, wearing oatmeal cashmere knit sweater relaxed fit effortless luxury casual, over-shoulder glance back to camera head turned right looking over right shoulder dramatic editorial stance, clean white seamless studio backdrop professional studio lighting, poised dramatic editorial confidence, 85mm lens, shallow depth of field, realistic luxury editorial portrait photography
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.6 / 0.85 | CONTROLNET: 0.55
+STEPS: 28 | CFG: 3.5 | SEED: 1005
+
+--------------------------------------------------------------
+
+GEN_08 | Over Shoulder + Camel Coat + Hotel Lobby
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, deep brown almond eyes, warm amber iris flecks, dark-brown softly arched eyebrows, refined straight nose, balanced medium-full lips, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut mid-back hair luxury editorial blowout, wearing tailored camel wool coat double-breasted sophisticated outerwear, over-shoulder glance head turned looking back over right shoulder dramatic editorial pose, grand luxury hotel lobby interior marble floors golden afternoon light opulent architecture bokeh background, Cartier campaign atmosphere, 85mm lens, realistic luxury editorial portrait photography
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.6 / 0.85 | CONTROLNET: 0.5
+STEPS: 28 | CFG: 3.5 | SEED: 1008
+
+--------------------------------------------------------------
+
+GEN_15 | Over Shoulder + Black Turtleneck + Studio
+POSITIVE:
+ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, deep brown almond eyes, warm amber iris flecks, dark-brown softly arched eyebrows, refined straight nose, balanced medium-full lips, light beige skin, visible pores, natural skin grain, beauty mark below left jawline, dark chestnut mid-back hair luxury editorial blowout, wearing fitted black cashmere turtleneck streamlined silhouette understated luxury, over-shoulder glance dramatic editorial stance back to camera head turned right, clean white seamless studio backdrop professional studio lighting dramatic, poised editorial drama, 85mm lens, realistic luxury editorial portrait photography
+NEGATIVE: [BASE NEGATIVE]
+LORA: 0.85 | IPADAPTER: 0.6 / 0.85 | CONTROLNET: 0.55
+STEPS: 28 | CFG: 3.5 | SEED: 1015

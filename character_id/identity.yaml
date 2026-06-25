@@ -1,0 +1,171 @@
+##############################################################
+#  CHARACTER IDENTITY FOUNDATION — EA-F-001 HANA KIM
+#  Version: 1.0.0  |  Created: 2025  |  Author: Gowni
+##############################################################
+
+character_id: "EA-F-001"
+trigger_token: "ea_f_001_hana_kim"
+character_name: "Hana Kim"
+character_class: "fashion_editorial_model"
+
+# ── CORE DEMOGRAPHIC ─────────────────────────────────────
+demographics:
+  age: 28
+  ethnicity: "South Korean"
+  nationality: "Korean"
+  archetype: "Vogue editorial luxury fashion model"
+  market_context: "luxury editorial / high fashion campaign"
+
+# ── FACE GEOMETRY ────────────────────────────────────────
+face_geometry:
+  shape: "balanced oval"
+  cheekbones: "elegant high cheekbones"
+  jawline: "feminine soft jawline"
+  chin: "rounded chin"
+  forehead: "smooth, moderate height"
+  face_width: "medium-narrow"
+  asymmetry_notes:
+    - "left eye slightly larger than right"
+    - "right eyebrow sits marginally higher than left"
+    - "slight tip asymmetry on nose"
+    - "left nostril marginally wider"
+
+# ── EYES ─────────────────────────────────────────────────
+eyes:
+  shape: "deep brown almond"
+  iris_color: "deep brown"
+  iris_details:
+    - "warm amber iris flecks"
+    - "subtle limbal ring"
+    - "radial iris fibers visible"
+    - "natural eye moisture"
+    - "soft catchlights"
+    - "faint scleral variation"
+  lashes: "natural dark lashes, medium density"
+  asymmetry: "left eye slightly larger"
+
+# ── EYEBROWS ─────────────────────────────────────────────
+eyebrows:
+  color: "dark brown"
+  arch: "softly arched"
+  texture: "natural, not over-groomed"
+  asymmetry:
+    - "sparse outer tail on left brow"
+    - "right brow slightly higher set"
+
+# ── NOSE ─────────────────────────────────────────────────
+nose:
+  profile: "refined straight nose"
+  bridge: "narrow bridge"
+  tip: "softly refined tip with slight asymmetry"
+  nostrils: "slight size difference left vs right"
+
+# ── LIPS ─────────────────────────────────────────────────
+lips:
+  fullness: "balanced medium-full"
+  tone: "natural rose"
+  texture: "visible lip texture, natural not glossy"
+  shape: "well-defined cupids bow"
+
+# ── HAIR ─────────────────────────────────────────────────
+hair:
+  color: "dark chestnut"
+  length: "mid-back"
+  texture: "luxury editorial blowout"
+  details:
+    - "temple baby hairs"
+    - "flyaway strands"
+    - "mixed strand thickness"
+    - "high-gloss healthy sheen"
+
+# ── SKIN ─────────────────────────────────────────────────
+skin:
+  tone: "light beige"
+  undertone: "neutral warm"
+  texture_details:
+    - "visible pores"
+    - "natural skin grain"
+    - "peach fuzz"
+    - "skin translucency"
+    - "mild under-eye texture"
+    - "forehead texture variation"
+    - "slight cheek color variation"
+    - "subtle nose redness"
+    - "tiny pigmentation variations"
+  identity_marks:
+    - "faint old acne mark near right temple"
+    - "beauty mark below left jawline"  # KEY ANCHOR — must appear in all outputs
+
+# ── POSTURE & ENERGY ─────────────────────────────────────
+presence:
+  posture: "poised confidence"
+  gaze: "calm direct gaze"
+  energy: "understated luxury, timeless editorial"
+  archetype_refs:
+    - "Cartier campaign atmosphere"
+    - "Dior editorial energy"
+    - "Vogue Korea feature"
+
+# ── SIGNATURE STYLING ─────────────────────────────────────
+default_styling:
+  top: "ivory silk blouse"
+  outerwear: "tailored camel coat"
+  jewelry: "understated luxury jewelry"
+  makeup: "minimal, skin-forward"
+
+# ── LORA TRAINING CONFIG ──────────────────────────────────
+lora_training:
+  trigger_token: "ea_f_001_hana_kim"
+  model_base: "flux1-dev"
+  total_images: 19
+  identity_anchor_count: 3
+  train_count: 16
+  validation_count: 3
+  recommended_steps: 2000
+  learning_rate: 0.0001
+  network_rank: 64
+  network_alpha: 32
+  caption_dropout: 0.05
+  noise_offset: 0.05
+  min_snr_gamma: 5
+  resolution: 1024
+  batch_size: 1
+  gradient_accumulation: 4
+  mixed_precision: "bf16"
+  optimizer: "AdamW8bit"
+  lr_scheduler: "cosine_with_restarts"
+  save_every_n_steps: 500
+
+# ── TRAINING PRIORITY WEIGHTS ─────────────────────────────
+training_priority:
+  face_identity: "40%"
+  angles: "20%"
+  expressions: "15%"
+  lighting: "10%"
+  body_coverage: "10%"
+  environment: "5%"
+
+# ── AVOID IN TRAINING DATA ───────────────────────────────
+avoid:
+  - "heavy sunglasses"
+  - "extreme makeup"
+  - "big hats"
+  - "logos"
+  - "hands covering face"
+  - "strong filters"
+  - "low-res images"
+  - "different face versions"
+  - "over-retouched skin"
+  - "plastic skin"
+
+# ── CAPTION FORMULA ──────────────────────────────────────
+caption_formula: >
+  {trigger_token}, {character_name}, {age_anchor}, {ethnicity_cluster},
+  {face_anchors}, {eye_anchors}, {hair_anchors}, {skin_texture},
+  {identity_markers}, {scene_context}, realistic luxury editorial portrait
+
+example_caption: >
+  ea_f_001_hana_kim, Hana Kim, 28-year-old East Asian Korean woman,
+  balanced oval face, deep brown almond eyes, dark chestnut hair,
+  beauty mark below left jawline, light beige skin, visible pores,
+  natural skin grain, realistic luxury editorial portrait

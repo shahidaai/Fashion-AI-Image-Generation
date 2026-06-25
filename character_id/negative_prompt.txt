@@ -1,0 +1,39 @@
+##############################################################
+#  NEGATIVE PROMPT — EA-F-001 HANA KIM
+#  Apply to ALL generation calls.
+##############################################################
+
+MASTER NEGATIVE PROMPT:
+deformed face, asymmetric face, face mutation, face morph, bad anatomy, extra limbs, missing limbs, floating limbs, disconnected body parts, malformed hands, extra fingers, fused fingers, too many fingers, mutated hands, bad hands, missing fingers, disfigured, gross proportions, mutilated, long neck, cross-eyed, poorly drawn face, ugly, tiling, out of frame, blurry, blurred, grainy, signature, watermark, username, text, logo, words, cropped, worst quality, low quality, normal quality, jpeg artifacts, artifact, duplicate, error, beginner, amateur, distorted, cartoon, anime, illustration, painting, 3d render, CGI, plastic skin, over-smoothed skin, airbrushed, unrealistic skin, skin filter, beauty filter, heavy retouching, waxy skin, doll-like, mannequin, uncanny valley, different person, different face, face swap, face change, identity drift, inconsistent face, wrong ethnicity, western features, non-Korean face, different hair color, blonde hair, red hair, curly hair, afro, wrong eye color, green eyes, blue eyes, light eyes, heavy makeup, stage makeup, costume makeup, clown, neon colors, garish colors, loud patterns, logos on clothes, text on clothes, low resolution, pixelated, compression artifact
+
+
+##############################################################
+#  FACE-SPECIFIC NEGATIVE TOKENS
+##############################################################
+
+FACE_NEGATIVE:
+smooth face, over-smooth skin, no pores, perfect skin, airbrushed face, plastic face, doll face, mask-like face, symmetrical face (note: Hana has natural asymmetry), blank expression, vacant stare
+
+
+##############################################################
+#  IDENTITY PROTECTION NEGATIVE TOKENS
+##############################################################
+
+IDENTITY_NEGATIVE:
+different model, stock photo model, caucasian features, western model, middle eastern features, south asian features, wrong face, morphed identity, celebrity face, AI-generated face artifacts, face hallucination
+
+
+##############################################################
+#  QUALITY NEGATIVE TOKENS
+##############################################################
+
+QUALITY_NEGATIVE:
+low res, low quality, bad quality, worst quality, jpeg compression, noise, grain, blur, out of focus background (moderate bokeh only), overexposed, underexposed, harsh shadows, blown highlights, flat lighting, fluorescent lighting, bad composition, cropped head, cut off face
+
+
+##############################################################
+#  STYLE NEGATIVE TOKENS (to enforce luxury editorial)
+##############################################################
+
+STYLE_NEGATIVE:
+casual snapshot, selfie, instagram filter, vsco filter, oversaturated, vintage filter, sepia, black and white (unless specified), editorial overproduction, fashion cliche, overly posed, stiff, unnatural, catalogue flat, boring composition

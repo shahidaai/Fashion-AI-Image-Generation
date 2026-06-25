@@ -1,0 +1,913 @@
+{
+  "last_node_id": 18,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        100,
+        100
+      ],
+      "size": [
+        210,
+        82
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Load FLUX1-dev"
+      },
+      "widgets_values": [
+        "flux1-dev.safetensors"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "LoraLoader",
+      "pos": [
+        400,
+        100
+      ],
+      "size": [
+        250,
+        120
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            4,
+            5
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Load Hana LoRA",
+        "notes": "LoRA strength 0.85 \u2014 strong enough for identity, not so high it overfits. Test 0.7-1.0."
+      },
+      "widgets_values": [
+        "hana_kim_flux_lora_v1.safetensors",
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        100,
+        300
+      ],
+      "size": [
+        210,
+        82
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            19
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Load VAE"
+      },
+      "widgets_values": [
+        "ae.safetensors"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CLIPVisionLoader",
+      "pos": [
+        100,
+        450
+      ],
+      "size": [
+        210,
+        82
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP_VISION",
+          "type": "CLIP_VISION",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Load CLIP Vision for IPAdapter"
+      },
+      "widgets_values": [
+        "clip-vit-large-patch14.bin"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "IPAdapterModelLoader",
+      "pos": [
+        100,
+        600
+      ],
+      "size": [
+        210,
+        82
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IPADAPTER",
+          "type": "IPADAPTER",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Load IPAdapter Face Model"
+      },
+      "widgets_values": [
+        "ip-adapter_flux_vitl.bin"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [
+        400,
+        800
+      ],
+      "size": [
+        250,
+        250
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Reference Image \u2014 Identity Anchor (Hana)",
+        "description": "Load one of the identity_anchor images (01_front_neutral.jpg). This drives the IPAdapter face lock."
+      },
+      "widgets_values": [
+        "01_front_neutral.jpg"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "IPAdapterFaceID",
+      "pos": [
+        800,
+        450
+      ],
+      "size": [
+        310,
+        180
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "name": "ipadapter",
+          "type": "IPADAPTER",
+          "link": 6
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 7
+        },
+        {
+          "name": "clip_vision",
+          "type": "CLIP_VISION",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            14
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "IPAdapter Face Lock",
+        "notes": "IPAdapter weight 0.65 for general, 0.9 for face. Keeping end_at 0.9 so final detail pass is free."
+      },
+      "widgets_values": [
+        0.65,
+        0.9,
+        "concat",
+        0.0,
+        0.9,
+        "V only"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "LoadImage",
+      "pos": [
+        400,
+        1150
+      ],
+      "size": [
+        250,
+        250
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Pose Reference Image (OpenPose input)",
+        "description": "Load pose skeleton image or reference image for ControlNet."
+      },
+      "widgets_values": [
+        "pose_reference.jpg"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "DWPreprocessor",
+      "pos": [
+        800,
+        900
+      ],
+      "size": [
+        250,
+        150
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "DWPose Preprocessor \u2014 Extract Pose"
+      },
+      "widgets_values": [
+        "enable",
+        "enable",
+        "enable",
+        1024
+      ]
+    },
+    {
+      "id": 10,
+      "type": "ControlNetLoader",
+      "pos": [
+        100,
+        750
+      ],
+      "size": [
+        210,
+        82
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            11
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Load ControlNet OpenPose"
+      },
+      "widgets_values": [
+        "control_v11p_sd15_openpose.pth"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [
+        800,
+        100
+      ],
+      "size": [
+        290,
+        140
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 10
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 11
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            16
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Apply ControlNet Pose",
+        "notes": "Strength 0.55, end 0.65 \u2014 pose guides the composition without fighting the LoRA identity"
+      },
+      "widgets_values": [
+        0.55,
+        0.0,
+        0.65
+      ]
+    },
+    {
+      "id": 12,
+      "type": "EmptyLatentImage",
+      "pos": [
+        1200,
+        100
+      ],
+      "size": [
+        210,
+        100
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            17
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Empty Latent \u2014 1024x1024"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ]
+    },
+    {
+      "id": 13,
+      "type": "KSampler",
+      "pos": [
+        1200,
+        300
+      ],
+      "size": [
+        310,
+        280
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 14
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 15
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 16
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            18
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "Main KSampler \u2014 FLUX",
+        "notes": "FLUX uses low CFG (3.0-4.5). euler + sgm_uniform is optimal for FLUX1-dev."
+      },
+      "widgets_values": [
+        42,
+        "increment",
+        28,
+        3.5,
+        "euler",
+        "sgm_uniform",
+        1.0
+      ]
+    },
+    {
+      "id": 14,
+      "type": "VAEDecode",
+      "pos": [
+        1200,
+        650
+      ],
+      "size": [
+        210,
+        82
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 18
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "NodeNameForSND": "VAE Decode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 15,
+      "type": "SaveImage",
+      "pos": [
+        1200,
+        800
+      ],
+      "size": [
+        250,
+        250
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "*",
+          "link": 20
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "NodeNameForSND": "Save Output"
+      },
+      "widgets_values": [
+        "hana_kim_EA-F-001"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "Note",
+      "pos": [
+        1600,
+        100
+      ],
+      "size": [
+        350,
+        350
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "NodeNameForSND": "NOTE \u2014 LoRA Strength Guide"
+      },
+      "widgets_values": [
+        "LoRA Strength Guide:\n- 0.6: Light identity, more creative freedom\n- 0.75: Balanced (recommended first test)\n- 0.85: Strong identity lock (recommended production)\n- 0.95+: Very strong, may reduce outfit adherence\n\nIPAdapter Face Weight Guide:\n- 0.5: Loose face guidance\n- 0.65: Balanced (recommended)\n- 0.8: Very tight face lock\n\nControlNet Pose Strength Guide:\n- 0.4: Loose pose suggestion\n- 0.55: Recommended for fashion poses\n- 0.7: Rigid pose control"
+      ]
+    },
+    {
+      "id": 17,
+      "type": "CLIPTextEncode",
+      "pos": [
+        400,
+        300
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "NodeNameForSND": "Positive Prompt"
+      },
+      "widgets_values": [
+        "ea_f_001_hana_kim, Hana Kim, 28-year-old South Korean Vogue editorial fashion model, balanced oval face, elegant high cheekbones, feminine soft jawline, deep brown almond eyes, warm amber iris flecks, subtle limbal ring, natural eye moisture, soft catchlights, dark-brown softly arched eyebrows, refined straight nose with narrow bridge, balanced medium-full lips, natural rose lip tone, light beige skin, neutral warm undertone, visible pores, natural skin grain, peach fuzz, beauty mark below left jawline, dark chestnut mid-back hair, luxury editorial blowout, temple baby hairs, poised confidence, calm direct gaze, wearing ivory silk blouse, front-facing portrait, clean white seamless studio backdrop, professional fashion studio lighting, soft box key light, 85mm lens, shallow depth of field, realistic luxury editorial portrait photography"
+      ]
+    },
+    {
+      "id": 18,
+      "type": "CLIPTextEncode",
+      "pos": [
+        400,
+        550
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "NodeNameForSND": "Negative Prompt"
+      },
+      "widgets_values": [
+        "deformed face, asymmetric face, face mutation, bad anatomy, extra limbs, malformed hands, extra fingers, disfigured, blurry, grainy, watermark, text, logo, worst quality, low quality, jpeg artifacts, cartoon, anime, illustration, plastic skin, over-smoothed skin, airbrushed, waxy skin, doll-like, mannequin, different person, different face, wrong ethnicity, heavy makeup, low resolution, pixelated"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      1,
+      1,
+      2,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      2,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      2,
+      1,
+      17,
+      0,
+      "CLIP"
+    ],
+    [
+      5,
+      2,
+      1,
+      18,
+      0,
+      "CLIP"
+    ],
+    [
+      6,
+      5,
+      0,
+      7,
+      1,
+      "IPADAPTER"
+    ],
+    [
+      7,
+      6,
+      0,
+      7,
+      2,
+      "IMAGE"
+    ],
+    [
+      8,
+      4,
+      0,
+      7,
+      3,
+      "CLIP_VISION"
+    ],
+    [
+      9,
+      17,
+      0,
+      11,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      18,
+      0,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      11,
+      10,
+      0,
+      11,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      12,
+      8,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      13,
+      9,
+      0,
+      11,
+      3,
+      "IMAGE"
+    ],
+    [
+      14,
+      7,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      15,
+      11,
+      0,
+      13,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      16,
+      11,
+      1,
+      13,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      17,
+      12,
+      0,
+      13,
+      3,
+      "LATENT"
+    ],
+    [
+      18,
+      13,
+      0,
+      14,
+      0,
+      "LATENT"
+    ],
+    [
+      19,
+      3,
+      0,
+      14,
+      1,
+      "VAE"
+    ],
+    [
+      20,
+      14,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "meta": {
+      "name": "EA-F-001 Hana Kim \u2014 Complete Character Consistency Workflow",
+      "version": "1.0.0",
+      "author": "Gowni",
+      "description": "Production FLUX LoRA workflow with IPAdapter identity lock + ControlNet pose control",
+      "comfyui_version": "0.3.x+",
+      "required_nodes": [
+        "ComfyUI-FLUX",
+        "ComfyUI-IPAdapter-plus",
+        "ComfyUI-ControlNet-Aux",
+        "ComfyUI-Advanced-ControlNet",
+        "rgthree-comfy",
+        "comfyui-custom-scripts"
+      ],
+      "required_models": {
+        "checkpoint": "flux1-dev.safetensors",
+        "lora": "hana_kim_flux_lora_v1.safetensors",
+        "ipadapter": "ip-adapter-plus-face_sd15.bin OR ip-adapter_flux_vitl.bin",
+        "controlnet_pose": "control_v11p_sd15_openpose.pth",
+        "controlnet_depth": "control_v11f1p_sd15_depth.pth",
+        "clip_vision": "clip-vit-large-patch14.bin",
+        "vae": "ae.safetensors"
+      }
+    }
+  },
+  "version": 0.4
+}

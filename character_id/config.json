@@ -1,0 +1,98 @@
+{
+  "project": {
+    "name": "EA-F-001 Hana Kim Character LoRA",
+    "version": "1.0.0",
+    "character_id": "EA-F-001",
+    "trigger_token": "ea_f_001_hana_kim",
+    "base_model": "flux1-dev",
+    "output_name": "hana_kim_flux_lora_v1",
+    "notes": "19-image dataset, small-dataset-optimized training strategy"
+  },
+
+  "dataset": {
+    "image_dir": "./character_id/train/",
+    "caption_ext": ".txt",
+    "resolution": 1024,
+    "enable_bucket": true,
+    "bucket_reso_steps": 64,
+    "min_bucket_reso": 512,
+    "max_bucket_reso": 1024,
+    "flip_aug": false,
+    "color_aug": false,
+    "random_crop": false,
+    "caption_dropout_rate": 0.05,
+    "caption_dropout_every_n_epochs": 0,
+    "num_repeats": 12
+  },
+
+  "network": {
+    "type": "LoRA",
+    "module": "networks.lora_flux",
+    "network_dim": 64,
+    "network_alpha": 32,
+    "network_dropout": 0.1,
+    "train_unet": true,
+    "train_text_encoder": false,
+    "train_text_encoder_lr_ratio": 0.5,
+    "apply_to_linear": true
+  },
+
+  "optimizer": {
+    "type": "AdamW8bit",
+    "learning_rate": 1e-4,
+    "unet_lr": 1e-4,
+    "text_encoder_lr": 5e-5,
+    "lr_scheduler": "cosine_with_restarts",
+    "lr_warmup_steps": 100,
+    "lr_scheduler_num_cycles": 3,
+    "lr_scheduler_power": 1.0
+  },
+
+  "training": {
+    "max_train_steps": 2000,
+    "train_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "gradient_checkpointing": true,
+    "mixed_precision": "bf16",
+    "seed": 42,
+    "save_model_as": "safetensors",
+    "save_every_n_steps": 500,
+    "save_last_n_steps": 3,
+    "max_token_length": 225
+  },
+
+  "noise": {
+    "noise_offset": 0.05,
+    "noise_offset_random_strength": false,
+    "multires_noise_iterations": 6,
+    "multires_noise_discount": 0.3,
+    "min_snr_gamma": 5.0
+  },
+
+  "logging": {
+    "logging_dir": "./logs/",
+    "log_with": "tensorboard",
+    "log_prefix": "hana_kim",
+    "output_dir": "./output/",
+    "model_output_name": "hana_kim_flux_lora_v1"
+  },
+
+  "advanced": {
+    "clip_skip": 2,
+    "max_grad_norm": 1.0,
+    "mem_eff_attn": true,
+    "xformers": false,
+    "sdpa": true,
+    "huber_schedule": "snr",
+    "loss_type": "huber"
+  },
+
+  "vastai_config": {
+    "recommended_gpu": "RTX 4090 or A100",
+    "min_vram_gb": 24,
+    "estimated_training_time_minutes": 45,
+    "disk_space_gb": 50,
+    "cuda_version": "12.1",
+    "python_version": "3.10"
+  }
+}
