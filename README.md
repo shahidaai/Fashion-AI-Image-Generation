@@ -1,162 +1,164 @@
-# EA-F-001 HANA KIM — Character Foundation Project
-## Production FLUX LoRA Workflow | Author: Gowni Indra Reddy
+# EA-F-001 HANA KIM — Character Consistency & LoRA Production Workflow
+## High-Fashion Editorial Model Pipeline | Author: Gowni Ushasree
 
 ---
 
-## Quick Start
+[![Base Model: FLUX.1-dev](https://img.shields.io/badge/Base_Model-FLUX.1--dev-blue?style=for-the-badge&logo=huggingface)](https://huggingface.co/black-forest-labs/FLUX.1-dev)
+[![Compute: Vast.ai](https://img.shields.io/badge/Compute-Vast.ai-orange?style=for-the-badge)](https://vast.ai/)
+[![Orchestration: ComfyUI](https://img.shields.io/badge/Orchestration-ComfyUI-brightgreen?style=for-the-badge)](https://github.com/comfyanonymous/ComfyUI)
+[![Trainer: Kohya_ss](https://img.shields.io/badge/Trainer-Kohya__ss-red?style=for-the-badge)](https://github.com/bmaltais/kohya_ss)
+
+This repository contains the complete production-grade generative AI character consistency pipeline for fashion model character **EA-F-001 (Hana Kim)**. Using a small-dataset-optimized training strategy, this workflow combines a customized FLUX.1-dev LoRA model, IPAdapter FaceID visual anchors, and ControlNet DWPose structure controls inside a reusable ComfyUI orchestrator.
+
+---
+
+## ⚡ Quick Start (Vast.ai GPU Run)
+
+Follow these steps to train the model on a remote Vast.ai instance (RTX 4090 / A100 recommended, ~45 minutes):
 
 ```bash
-# 1. Upload the project folder to Vast.ai
-scp -r hana_character_project/ user@vast_ai:/workspace/
+# 1. Upload the project folder from your local machine to Vast.ai
+scp -P <port> -r hana_character_project root@<instance-ip>:/workspace/
 
 # 2. Run the automated setup script on the Vast.ai instance
-# (This installs dependencies, configures accelerate, and copies all 19 training/anchor images & captions)
+# (This installs kohya_ss, PyTorch, accelerate, and automatically moves the 19 dataset files)
 bash /workspace/hana_character_project/training_config/vastai_setup.sh
 
-# 3. Download FLUX.1-dev checkpoint to /workspace/models/flux/
-# (Requires huggingface-cli login if black-forest-labs/FLUX.1-dev is gated)
+# 3. Download the FLUX.1-dev base checkpoint
+# (Requires huggingface-cli login for gated repository access)
+huggingface-cli login
 huggingface-cli download black-forest-labs/FLUX.1-dev flux1-dev.safetensors --local-dir /workspace/models/flux
 
-# 4. Train the LoRA model (2000 steps)
+# 4. Launch the training run (2000 steps)
 bash /workspace/train_hana.sh
 
-# 5. Download the final LoRA model from:
-# /workspace/hana_training/output/hana_kim_flux_lora_v1.safetensors
-
-# 6. Import the workflow into ComfyUI
-# Load: comfyui_workflows/hana_complete_workflow.json
-
-# 7. Generate images
-# Use prompts from: prompts/all_15_generation_prompts.txt
+# 5. Download your finished LoRA model:
+# Located at: /workspace/hana_training/output/hana_kim_flux_lora_v1.safetensors
 ```
 
 ---
 
-## Project Structure
+## 📁 Repository Structure
 
 ```
 hana_character_project/
 │
 ├── character_id/
-│   ├── identity_anchors/          ← 3 master reference images (use for IPAdapter)
-│   │   ├── 01_front_neutral.jpg
-│   │   ├── 02_three_quarter_left.jpg
-│   │   └── 03_full_body_editorial.jpg
+│   ├── identity_anchors/    ← 3 photographic reference images for IPAdapter
+│   ├── train/               ← 16 high-resolution training source images
+│   ├── captions/            ← 22 precise .txt captions (anchors + train + val)
+│   ├── validation/          ← 3 held-out validation images for visual QC
 │   │
-│   ├── train/                     ← 16 training images (1024x1024, cropped)
-│   │   ├── 001_front_clean.jpg
-│   │   ├── 002_front_editorial.jpg
-│   │   ├── 003_three_quarter_right.jpg
-│   │   ├── 004_half_body_neutral.jpg
-│   │   ├── 005_half_body_side.jpg
-│   │   ├── 006_waist_up_editorial.jpg
-│   │   ├── 007_full_body_luxury.jpg
-│   │   ├── 008_full_body_casual.jpg
-│   │   ├── 009_campaign_front.jpg
-│   │   ├── 010_campaign_three_quarter.jpg
-│   │   ├── 011_campaign_waist_up.jpg
-│   │   ├── 012_campaign_full_body.jpg
-│   │   ├── 013_ecommerce_front.jpg
-│   │   ├── 014_ecommerce_side.jpg
-│   │   ├── 015_ecommerce_three_quarter.jpg
-│   │   └── 016_ecommerce_full_body.jpg
-│   │
-│   ├── captions/                  ← 19 .txt caption files (train + anchors + val)
-│   ├── validation/                ← 3 held-out validation images
-│   ├── rejects/                   ← (empty — all 19 images passed QC)
-│   │
-│   ├── identity.yaml              ← CHARACTER DNA — complete identity spec
-│   ├── config.json                ← LoRA training configuration
-│   ├── master_prompt.txt          ← All pose/outfit/location tokens
-│   └── negative_prompt.txt        ← Master negative prompt
+│   ├── identity.yaml        ← Complete demographics & face geometry spec (DNA)
+│   ├── config.json          ← LoRA training settings template
+│   ├── master_prompt.txt    ← Base generation structure and tokens
+│   └── negative_prompt.txt  ← Master negative prompt templates
 │
 ├── comfyui_workflows/
-│   └── hana_complete_workflow.json  ← Full FLUX + LoRA + IPAdapter + ControlNet workflow
+│   └── hana_complete_workflow.json  ← Drag-and-drop ComfyUI workflow JSON
 │
 ├── prompts/
-│   └── all_15_generation_prompts.txt  ← 15 complete generation prompts (ready to use)
+│   └── all_15_generation_prompts.txt  ← 15 complete generation prompts
 │
 ├── training_config/
-│   └── vastai_setup.sh            ← One-click Vast.ai training setup
+│   └── vastai_setup.sh      ← Automated script for setting up Vast.ai
 │
 ├── technical_report/
-│   └── technical_report.md        ← Full technical explanation (submission-ready)
+│   └── technical_report.md  ← Full technical submission report
 │
-└── README.md                      ← This file
+└── README.md                ← This document
 ```
 
 ---
 
-## Character Identity — EA-F-001 Hana Kim
+## 🧬 Character DNA (EA-F-001 Hana Kim)
 
-| Attribute | Value |
-|---|---|
-| Trigger token | `ea_f_001_hana_kim` |
-| Age | 28 |
-| Ethnicity | South Korean |
-| Face | Balanced oval, elegant high cheekbones |
-| Eyes | Deep brown almond, warm amber flecks |
-| Hair | Dark chestnut, mid-back, luxury blowout |
-| Skin | Light beige, neutral warm undertone, visible pores |
-| Identity mark | **Beauty mark below left jawline** |
-| Archetype | Vogue editorial luxury fashion model |
+| Attribute | Value / Specification | Role in Prompts |
+|---|---|---|
+| **Trigger Token** | `ea_f_001_hana_kim` | Primary activation token |
+| **Demographics** | 28-year-old South Korean high-fashion model | Context and proportions |
+| **Face Geometry** | Balanced oval face, elegant high cheekbones, soft jawline | Weight constraint anchor |
+| **Eyes** | Deep brown almond shape with warm amber flecks | Gaze consistency |
+| **Hair** | Dark chestnut, mid-back length, luxury blowout sheen | Styling lock |
+| **Skin** | Light beige tone, neutral warm undertone, natural pores | Realism preservation |
+| **Identity Mark** | **Beauty mark below left jawline** | **Primary visual anchor lock** |
 
 ---
 
-## Training Configuration Summary
+## 🛠️ LoRA Training Configurations
 
-| Parameter | Value |
-|---|---|
-| Base model | FLUX1-dev |
-| LoRA rank | 64 |
-| LoRA alpha | 32 |
-| Training steps | 2000 |
-| Learning rate | 1e-4 |
-| Repeats per image | 12 |
-| Effective training samples | 228 (19 × 12) |
-| Resolution | 1024×1024 |
-| GPU | RTX 4090 (24GB) |
-| Estimated time | 40-60 min |
-| Cost on Vast.ai | ~$0.40-0.50 USD |
+Optimized for small datasets (19 images) to prevent overfitting while capturing fine textures:
+
+| Parameter | Configuration Value | Rationale |
+|---|---|---|
+| **Base Model** | FLUX.1-dev | DiT architecture allows stronger semantic binding |
+| **Network Dimensions** | Rank 64 / Alpha 32 | Captures facial structure without memorizing frames |
+| **Training Steps** | 2000 steps (Batch size 1, grad accumulation 4) | Deep integration of unique features |
+| **Learning Rate** | 1e-4 | Prevents catastrophic forgetting of base model |
+| **LR Scheduler** | `cosine_with_restarts` (3 cycles) | Avoids local minima during training |
+| **Noise Schedules** | Min-SNR Gamma = 5.0 | Prioritizes macro face features |
+| **Noise Offsets** | Multi-resolution noise (6 iterations, 0.3 discount) | Resolves skin pores and fabric grain |
+| **Caption Dropout** | 5% | Builds trigger token recall robustness |
 
 ---
 
-## Generation Matrix — 15 Prompts Ready
+## 🛡️ Three-Layer Consistency Architecture
 
-| Pose | Studio | Hotel | Street |
+Production character consistency operates through three independent, redundant layers to prevent identity drift under complex compositions:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                 Layer 1: Weight Encoding                    │
+│  LoRA Model Weights (Rank 64 / Alpha 32)                    │
+│  - Locks structural face geometry, skin tone, and hair type │
+└──────────────────────────────┬──────────────────────────────┘
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 Layer 2: Visual Anchoring                   │
+│  IPAdapter FaceID (Weight 0.65 / 0.9 Face)                  │
+│  - Guides active generation toward photographic anchors     │
+└──────────────────────────────┬──────────────────────────────┘
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│               Layer 3: Semantic Reinforcement               │
+│  Explicit Caption Prompts (Oval face, beauty mark, etc.)     │
+│  - Reinforces details if weight activation is incomplete     │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 📊 Evaluation Matrix (15 Editorial Prompts)
+
+All 15 ready-to-run prompts combine the 5 poses, 5 outfits, and 3 locations:
+
+| Pose | Studio (Backdrop) | Hotel Lobby (Opulent) | City Street (Urban) |
 |---|---|---|---|
-| Front Portrait | ✅ GEN_01 | ✅ GEN_06 | ✅ GEN_11 |
-| 3/4 Left | ✅ GEN_02 | ✅ GEN_07 | ✅ GEN_12 |
-| 3/4 Right | ✅ GEN_03 | ✅ GEN_14 | ✅ GEN_10 |
-| Walking | ✅ GEN_04 | — | ✅ GEN_09 |
-| Over Shoulder | ✅ GEN_05 | ✅ GEN_08 | — |
+| **Front Portrait** | `GEN_01` (Ivory Silk) | `GEN_06` (White Blazer) | `GEN_11` (Black Turtleneck) |
+| **3/4 Left** | `GEN_02` (Camel Coat) | `GEN_07` (Ivory Silk) | `GEN_12` (Cashmere Knit) |
+| **3/4 Right** | `GEN_03` (White Blazer) | `GEN_14` (Camel Coat) | `GEN_10` (Cashmere Knit) |
+| **Walking** | `GEN_04` (Black Turtleneck) | — | `GEN_09` (Camel) / `GEN_13` (Ivory) |
+| **Over Shoulder** | `GEN_05` (Cashmere) / `GEN_15` (Black) | `GEN_08` (Camel Coat) | — |
 
 ---
 
-## ComfyUI Workflow — Node Summary
+## 🎛️ ComfyUI Production Workflow
 
-| Node | Purpose |
-|---|---|
-| CheckpointLoaderSimple | Load FLUX1-dev |
-| LoraLoader | Load Hana LoRA @ 0.85 strength |
-| IPAdapterFaceID | Face identity lock from anchor image |
-| DWPreprocessor | Extract pose skeleton from reference |
-| ControlNetApplyAdvanced | Apply pose control @ 0.45-0.60 |
-| KSampler | Generate (euler, sgm_uniform, 28 steps, CFG 3.5) |
-| VAEDecode + SaveImage | Decode and save |
+The workflow JSON is located at `comfyui_workflows/hana_complete_workflow.json`.
 
----
+### How to Load:
+1. Open ComfyUI (version `0.3.x+` recommended).
+2. Drag and drop `hana_complete_workflow.json` onto the canvas (or click **Load**).
+3. Ensure the following custom nodes are installed via the ComfyUI Manager:
+   * `ComfyUI-FLUX`
+   * `ComfyUI-IPAdapter-plus`
+   * `ComfyUI-ControlNet-Aux` (for DWPose preprocessor)
+   * `ComfyUI-Advanced-ControlNet`
 
-## Key Technical Decisions
-
-**Why FLUX over SDXL?** FLUX's DiT architecture and T5-XXL text encoder bind identity tokens more strongly from fewer training images. Rectified flow trajectories produce cleaner gradient signals during LoRA training.
-
-**Why LoRA rank 64?** Captures full facial identity without memorizing specific images. Rank 128 would overfit at 19 images.
-
-**Why IPAdapter + LoRA (not one or the other)?** LoRA encodes structural identity in weights. IPAdapter provides per-generation visual anchoring. Together they create a robust two-layer identity system that catches drift that either alone would miss.
-
-**Why ControlNet at 0.55 (not 1.0)?** Fashion editorial poses require organic variation. Maximum ControlNet strength produces stiff catalogue poses without the natural body language that makes editorial images feel authentic.
-
----
-
-*EA-F-001 Hana Kim Character Foundation | Gowni Indra Reddy | Production Workflow v1.0*
+### Model Requirements:
+*   **Checkpoint:** `flux1-dev.safetensors`
+*   **LoRA:** `hana_kim_flux_lora_v1.safetensors` (loaded at `0.85` strength)
+*   **IPAdapter:** `ip-adapter_flux_vitl.bin` (Face weight: `0.9`, global: `0.65`)
+*   **ControlNet:** `control_v11p_sd15_openpose.pth` (loaded at `0.55` strength)
+*   **Clip Vision:** `clip-vit-large-patch14.bin`
+*   **VAE:** `ae.safetensors`
