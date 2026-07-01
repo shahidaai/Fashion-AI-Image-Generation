@@ -1,14 +1,12 @@
-# EA-F-001 HANA KIM — Character Consistency & LoRA Production Workflow
-## High-Fashion Editorial Model Pipeline | Author: Gowni Ushasree
+# Fashion AI Image Generation
+
+A production-grade generative AI system for creating consistent fashion model images using FLUX.1-dev LoRA models and advanced image generation techniques.
 
 ---
 
 [![Base Model: FLUX.1-dev](https://img.shields.io/badge/Base_Model-FLUX.1--dev-blue?style=for-the-badge&logo=huggingface)](https://huggingface.co/black-forest-labs/FLUX.1-dev)
 [![Compute: Vast.ai](https://img.shields.io/badge/Compute-Vast.ai-orange?style=for-the-badge)](https://vast.ai/)
 [![Orchestration: ComfyUI](https://img.shields.io/badge/Orchestration-ComfyUI-brightgreen?style=for-the-badge)](https://github.com/comfyanonymous/ComfyUI)
-[![Trainer: Kohya_ss](https://img.shields.io/badge/Trainer-Kohya__ss-red?style=for-the-badge)](https://github.com/bmaltais/kohya_ss)
-
-This repository contains the complete production-grade generative AI character consistency pipeline for fashion model character **EA-F-001 (Hana Kim)**. Using a small-dataset-optimized training strategy, this workflow combines a customized FLUX.1-dev LoRA model, IPAdapter FaceID visual anchors, and ControlNet DWPose structure controls inside a reusable ComfyUI orchestrator.
 
 ---
 
